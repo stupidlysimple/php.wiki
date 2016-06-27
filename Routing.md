@@ -1,0 +1,58 @@
+## Basic Routing
+Routes are defined in ```app/routes.php```, which is then included and dispatched from the file ```app/bootstrap.php``` by the method ```Core\Router::dispatch();```
+
+The basic router accepts ```uri``` and a ```closure```:
+
+```php
+Router::get('/', function() {
+	Viewer::file('home.php');
+});
+```
+
+```php
+Router::post('/forms/signup', function() {
+	//
+});
+```
+
+```php
+Router::put('/', function() {
+	//
+});
+```
+
+```php
+Router::delete('/', function() {
+	//
+});
+```
+
+## Routing Parameters
+You can also tell the router to accept parameters. This is also used for lazy routing.
+```php
+Router::get('/(:any)', function($match) {
+	Viewer::file($match);
+});
+```
+
+The above code will route the uri /home to the file /home.php, while
+
+```php
+Router::get('/about/(:any)', function($match) {
+	Viewer::file('/anywhere/'.$match);
+});
+```
+
+This will route /about/anything to the file /anywhere/anything.php
+
+## Route Controller
+The router can also accept controllers, besides closure. 
+
+```php
+Router::get('/demo', 'myclass::mymethod');
+```
+
+Or pass the parameter to the controller:
+```php
+Router::get('/demo/(:any)', 'myclass::mymethod');
+```
