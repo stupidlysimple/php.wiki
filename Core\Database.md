@@ -10,12 +10,12 @@ $user = $database->table('users')->where('id',1)->get();
 #### Table of Contents
 | No | Title                  |
 |----|------------------------|
-| 1  | Configure the Database |
-| 2  | Database Queries (SELECT, INSERT, UPDATE, DELETE)       |
-| 3  | Query Builder |
-| 4  | Selects |
-| 5  | Joins         |
-| 6  | Model                  |
+| 1  | [Configure the Database](#configure-the-database) |
+| 2  | [Database Queries](#raw-queries) (select, insert, update, delete)       |
+| 3  | [Query Builder](#query-builder) |
+| 4  | [Selects](#selects) |
+| 5  | [Joins](#joins)         |
+| 6  | [Models](#models) (the ORM)                  |
 
 Since we use Laravel's database manager, you can [head to this page](https://laravel.com/docs/5.2/database) to read their documentations as well.
 
@@ -129,12 +129,18 @@ Query Builder
 ------
 The database query builder provides a convenient, fluent interface to creating and running database queries. It can be used to perform most database operations in your application, and works on all supported database systems. 
 
-We will be able to use the Query Builder by accessing the ```database manager``` in the ```App container```.
+You can also the Query Builder by accessing the ```database``` in the ```App container```.
+
+Make sure that on the very beginning of the file, you ```use``` the ```Core\Database```
+
+```php
+use Core\Database;
+```
 
 #### Retrieving All Rows From a Table
 Like raw queries, the ```get``` method returns an array of results where each result is an instance of the object. You may access each column's value by accessing the column as a ```property``` of the object:
 ```php
-$users = $app->database->table('users')->get();
+$users = Database::table('users')->get();
 
 foreach($users as $user){
     echo $user->username;
@@ -144,27 +150,188 @@ foreach($users as $user){
 
 #### Retrieving a Single Row / Column From a Table
 ```php
-$users = $app->database->table('shops');
+$users = Database::table('shops');
 
 $shop = $users->where('location' => 'Kuala Lumpur, Malaysia')->first();
 
 echo $shop->name;
 ```
 
-#### Performing Multiple Where Queries
-You can perform a chain of where queries together like this:
+#### Performing Multiple Where Clauses
+You can perform a chain of where Clauses together like this:
 ```php
-$users = $app->database->table('users')->where('username', 'John')->get();
-$shops = $app->database->table('users')->where('enabled',true)->where('votes', '>', '100')->get();
+$users = Database::table('users')->where('username', 'John')->get();
+$shops = Database::table('users')->where('enabled',true)->where('votes', '>', '100')->get();
 ```
 
 #### Aggregates
 The query builder also provides a variety of aggregate methods, such as count, max, min, avg, and sum. You may call any of these methods after constructing your query:
 
 ```php
-$users = $app->database->table('users')->count();
+$users = Database::table('users')->count();
 
-$price = $app->database->table('orders')->max('price');
+$price = Database::table('orders')->max('price');
 ```
 
 [(back to top)](#table-of-contents)
+
+Selects
+------
+
+#### Specifying A Select Clause
+Of course, you may not always want to select all columns from a database table. Using the select method, you can specify a custom select clause for the query:
+
+```php
+$users = Database::table('users')->select('name', 'email')->get();
+```
+
+You can also alias the table columns:
+
+```php
+$users = Database::table('users')->select('name', 'email as user_email')->get();
+```
+
+Or use ```where``` clause altogether:
+
+```php
+$users = Database::table('users')->select('name', 'email')->where('name', 'John')->first();
+```
+
+#### Select Distinct
+You may not want to retrieve duplicates, so you can force to return ```distinct``` values:
+
+```php
+$users = Database::table('users')->select('name', 'email')->distinct()->get();
+```
+
+[(back to top)](#table-of-contents)
+
+Joins
+------
+
+#### Inner Joins
+The first argument for the ```join``` method is the table name that you want to join to, while the rest is the join constraints.
+
+You can perform an Inner Join by doing this:
+
+```php
+$users = Database::table('users')
+                 ->join('contacts', 'users.id', '=', 'contacts.user_id')
+                 ->join('orders', 'users.id', '=', 'orders.user_id')
+                 ->select('users.*', 'contacts.phone', 'orders.price')
+                 ->get();
+```
+
+#### Left Joins
+You can also use Left Join instead of the Inner Join, by using the ```leftJoin``` method.
+
+```php
+$users = Database::table('users')
+                 ->leftJoin('posts', 'users.id', '=', 'posts.user_id')
+                 ->get();
+```
+
+For advanced Joins, you can refer to the Laravel documentation [here](https://laravel.com/docs/5.1/queries#joins).
+
+[(back to top)](#table-of-contents)
+
+Models
+------
+
+The [Eloquent ORM](https://laravel.com/docs/5.2/eloquent) developed by Laravel provides a beautiful, simple ActiveRecord implementation for working with your database. Each database table has a corresponding "Model" which is used to interact with that table.
+
+#### Defining a Model
+All models are placed in the ```app/Model``` directory.
+
+For example, if you have a table called "posts", you will create a model file named ```Post.php```. To create a model for posts:
+
+```php
+<?php
+namespace Model;
+
+use Illuminate\Database\Eloquent\Model as Eloquent;
+
+class Post extends Eloquent
+{
+   // Really. Nothing's here...
+}
+```
+
+Save it in the ```app\Model``` folder as ```Post.php``` and then reconfigure the autoloader by performing a ```composer dump-autoload``` command in the Command Prompt / Terminal.
+
+You can then use this model anywhere in the project:
+```php
+$posts = User::where('id', 1)->first();
+echo $posts->title;
+```
+
+You can also perform various queries same like raw queries and query builder above.
+
+#### Table Names
+
+You may not want to map the ```Post``` model with the ```posts``` table in the database. So you can also tell Eloquent the exact table name:
+
+```php
+<?php
+namespace Model;
+
+use Illuminate\Database\Eloquent\Model as Eloquent;
+
+class Post extends Eloquent
+{
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+   protected $table = 'blog_posts';
+}
+```
+
+#### Primary Keys
+Eloquent will also assume that each table has a primary key column named ```id```. You may define a ```$primaryKey``` property to override this convention.
+
+```php
+<?php
+namespace Model;
+
+use Illuminate\Database\Eloquent\Model as Eloquent;
+
+class Post extends Eloquent
+{
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+   protected $primary_keys = 'post_id';
+}
+```
+
+#### Performing Basic Update and Insert Query
+To insert a record to the database:
+
+```
+$posts = new Model\Post;
+
+$posts->title = 'New Title';
+
+$posts->save();
+```
+
+To update a record in the database, you can do this:
+
+```php
+$posts = Model\Post::find(1);
+
+$posts->title = 'New Title';
+
+$posts->save();
+```
+
+To delete a record:
+
+```php
+$posts = Model\Post::where('id',2)->delete();
+```
+
