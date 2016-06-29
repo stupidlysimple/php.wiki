@@ -10,7 +10,7 @@ $user = $database->table('users')->where('id',1)->get();
 #### Table of Contents
 | No | Title                  |
 |----|------------------------|
-| 1  | [Configure the Database](#configure-the-database) |
+| 1  | [Configure the Database](#configure-the-database) <ul><li>[Use Core\Database](#)</li></ul>|
 | 2  | [Database Queries](#raw-queries) (select, insert, update, delete)       |
 | 3  | [Query Builder](#query-builder) |
 | 4  | [Selects](#selects) |
@@ -335,3 +335,110 @@ To delete a record:
 $posts = Model\Post::where('id',2)->delete();
 ```
 
+#### One-to-One Relationship
+A one-to-one relationship is a very basic relation. For example, a ```User``` model might be associated with one ```Phone```. To define this relationship, we place a ```phone``` method on the ```User``` model. The ```phone``` method should return the results of the ```hasOne``` method on the base Eloquent model class:
+
+```php
+<?php
+namespace Model;
+
+use Illuminate\Database\Eloquent\Model as Eloquent;
+
+class User extends Eloquent
+{
+    /**
+     * Get the phone record associated with the user.
+     */
+    public function phone()
+    {
+        return $this->hasOne('Model\Phone');
+    }
+}
+```
+
+Which will allow you to access the ```phone```
+```php
+$phone = User::find(1)->phone;
+```
+
+Eloquent assumes the foreign key of the relationship based on the model name. In this case, the ```Phone``` model is automatically assumed to have a ```user_id``` foreign key. If you wish to override this convention, you may pass a second argument to the ```hasOne``` method:
+
+```php
+return $this->hasOne('Model\Phone', 'foreign_key');
+```
+
+#### One-to-Many Relationship
+A "one-to-many" relationship is used to define relationships where a single model owns any amount of other models. For example, a blog post may have an infinite number of comments. Like all other Eloquent relationships, one-to-many relationships are defined by placing a function on your Eloquent model:
+
+```php
+<?php
+namespace Model;
+
+use Illuminate\Database\Eloquent\Model as Eloquent;
+
+class Post extends Eloquent
+{
+    /**
+     * Get the comments for the blog post.
+     */
+    public function comments()
+    {
+        return $this->hasMany('App\Comment');
+    }
+}
+```
+
+Which then allows you to do this:
+```php
+//find a post with id = 1
+$comments = Model\Post::find(1)->comments;
+
+//access each Model\App's property
+foreach($comments as $comment){
+echo $comment->content;
+}
+```
+
+Like the ```hasOne``` method, you may also override the foreign and local keys by passing additional arguments to the hasMany method:
+
+```php
+return $this->hasMany('Model\Comment', 'foreign_key');
+
+return $this->hasMany('Model\Comment', 'foreign_key', 'local_key');
+```
+
+#### Many-to-Many Relationships
+
+Many-to-many relations are slightly more complicated than hasOne and hasMany relationships. An example of such a relationship is a user with many roles, where the roles are also shared by other users. For example, many users may have the role of "Admin". To define this relationship, three database tables are needed: users, roles, and role_user. The role_user table is derived from the alphabetical order of the related model names, and contains the user_id and role_id columns.
+
+Many-to-many relationships are defined by writing a method that calls the belongsToMany method on the base Eloquent class. For example, let's define the roles method on our User model:
+
+```php
+<?php
+
+namespace Model;
+
+use Illuminate\Database\Eloquent\Model as Eloquent;
+
+class User extends Eloquent
+{
+    /**
+     * The roles that belong to the user.
+     */
+    public function roles()
+    {
+        return $this->belongsToMany('Model\Role');
+    }
+}
+```
+
+Once the relationship is defined, you may access the user's roles using the roles dynamic property:
+
+```php
+$user = App\User::find(1);
+
+foreach ($user->roles as $role) {
+    //
+}
+```
+[(back to top)](#table-of-contents)
