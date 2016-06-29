@@ -12,10 +12,12 @@ Link them with the App container
 $app->link('database', $database);
 ```
 
-And then use it in the template files or anywhere
+To access the linked objects / variables in the container:
 ```php
 $users = $app->database
 	     ->table('users')
 	     ->where('id','1')
 	     ->get();
 ```
+
+To access the container within any other defined scopes, the container will need to be "shared". [Read about Core\Sharer](https://github.com/damnstupidsimple/framework/wiki/Core%5CSharer#sharing-a-variable).
