@@ -1,5 +1,5 @@
 ## Viewer
-The Viewer will read the HTML file and outputs it to the screen. Viewer will also inject dependencies. (See Core\App and Core\Sharer).
+The Viewer will read the HTML file and outputs it to the screen. Viewer will also inject dependencies from the ```Core\App``` and ```Core\Sharer```. See [this file](https://github.com/damnstupidsimple/framework/blob/master/app/Core/Viewer.php#L85).
 
 You can call the viewer in the app/routes.php file by doing this:
 ```php
