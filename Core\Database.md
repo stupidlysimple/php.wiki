@@ -443,7 +443,7 @@ return $this->hasMany('Model\Comment', 'foreign_key', 'local_key');
 
 [(back to top)](#table-of-contents)
 
-#### Many-to-Many Relationships
+#### Many-to-Many Relationship
 
 Many-to-many relations are slightly more complicated than hasOne and hasMany relationships. An example of such a relationship is a user with many roles, where the roles are also shared by other users. For example, many users may have the role of "Admin". To define this relationship, three database tables are needed: users, roles, and role_user. The role_user table is derived from the alphabetical order of the related model names, and contains the user_id and role_id columns.
 
