@@ -20,4 +20,4 @@ $users = $app->database
 	     ->get();
 ```
 
-To access the container within any other defined scopes, the container will need to be "shared". [Read about Core\Sharer](https://github.com/damnstupidsimple/framework/wiki/Core%5CSharer#sharing-a-variable).
+To access the container within any other defined scopes, the container will need to be "shared". [Read about Core\Sharer](https://github.com/damnstupidsimple/framework/wiki/Core%5CSharer#sharing-and-getting-variables).
