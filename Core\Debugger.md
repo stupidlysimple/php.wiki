@@ -15,4 +15,4 @@ return
 	'DEBUG' => 1,
 ```
 
-If set to ```1``` or ```2```, the debugger will register the ```local error handler```, while ```3``` will register ```flip\Whoops``` as the error handler.
+If set to ```0``` or ```1```, the debugger will register the ```local error handler```, while ```2``` will register ```flip\Whoops``` as the error handler.
