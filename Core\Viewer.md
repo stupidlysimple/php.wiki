@@ -8,6 +8,13 @@ Router::get('/', function() {
 });
 ```
 
+Or from the views folder:
+```php
+Router::get('/', function() {
+	Viewer::file('views/home.php');
+});
+```
+
 Or you can also pass a data:
 ```php
 Router::get('/', function() {
