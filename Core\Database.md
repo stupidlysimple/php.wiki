@@ -17,7 +17,7 @@ More of it are covered in this wiki page.
 | No | Title                  |
 |----|------------------------|
 | 1  | [Configure the Database](#configure-the-database) |
-| 2  | [Database Queries](#raw-queries) (select, insert, update, delete)   <ul><li>[Use Core\Database](#use-coredatabase)</li><li>[Insert](#select)</li><li>[Insert](#insert)</li><li>[Update](#update)</li><li>[Delete](#delete)</li></ul>   |
+| 2  | [Database Queries](#raw-queries) (select, insert, update, delete)   <ul><li>[Use Core\Database](#use-coredatabase)</li><li>[Select](#select)</li><li>[Insert](#insert)</li><li>[Update](#update)</li><li>[Delete](#delete)</li></ul>   |
 | 3  | [Query Builder](#query-builder) <ul><li>[Retrieving All Rows From a Table](#retrieving-all-rows-from-a-table)</li><li>[Retrieving a Single Row / Column From a Table](#retrieving-a-single-row--column-from-a-table)</li><li>[Performing Multiple Where Clauses](#performing-multiple-where-clauses)</li><li>[Aggregates](#aggregates)</li></ul>|
 | 4  | [Selects](#selects) <ul><li>[Specifying A Select Clause](#specifying-a-select-clause)</li><li>[Select Distinct](#select-distinct)</li></ul>|
 | 5  | [Joins](#joins) <ul><li>[Inner Joins](#inner-joins)</li><li>[Left Joins](#left-joins)</li></ul>        |
