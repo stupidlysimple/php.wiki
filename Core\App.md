@@ -14,5 +14,8 @@ $app->link('database', $database);
 
 And then use it in the template files or anywhere
 ```php
-$users = $app->database->table('users')->where('id','1')->get();
+$users = $app->database
+	     ->table('users')
+	     ->where('id','1')
+	     ->get();
 ```
