@@ -38,7 +38,7 @@ return
 ];
 ```
 
-[[back to top]](#table-of-contents)
+[(back to top)](#table-of-contents)
 
 #### Explanation:
 * **enabled** - choose whether you want to connect the database on boot
