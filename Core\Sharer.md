@@ -47,7 +47,7 @@ $users = $app->database
          ->get();
 ```
 
-#### Sharing a variable
+#### Sharing and getting variables
 
 First, let say you will create these variables:
 ```php
