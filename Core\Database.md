@@ -28,6 +28,8 @@ Since we use Laravel's database manager, you can [head to this page](https://lar
 Configure the Database
 ------
 
+The ```config\database.php``` contains all the configuration need to connect to the database.
+
 ```
 return 
 [
