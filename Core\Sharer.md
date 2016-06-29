@@ -3,7 +3,9 @@ The Sharer is a tool used in the dependency injection. This process of injecting
 
 Sharer acts as a "bridge" between two totally different scopes, for example the bootstrap and View files. With sharer you will be able to access **references** to objects or variables defined not in the current scope.
 
-Sharer's main responsibility is to get the App container (Core\App) and then share it to extracted in View files. However, users will be able to use the same tool to share any other variables or objects.
+Sharer's main responsibility is to get the App container ```Core\App``` and then share it to be extracted in View files. See [this file](https://github.com/damnstupidsimple/framework/blob/master/app/Core/Viewer.php#L85).
+
+However, users will be able to use the same tool to share any other variables or objects.
 
 Sharer has been used in the bootstrap.php file:
 ```php
