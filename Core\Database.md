@@ -1,21 +1,27 @@
 ## Database
 The Core\Database is a database connector and a facade for ```Illuminate\Database\Capsule\Manager```, the one that have been used in [Laravel](https://laravel.com/docs/5.2/database). Will return the database manager (the Capsule) upon calling the method ```Core\Database::connect()```.
 
-This is an example on how you will connect and querying to the database:
+This is an example on how to connect to the database and do a database query:
 ```php
+//you can either do this
+$user = Database::table('users')->where('id',1)->get();
+
+//or do this
 $database = Core\Database::connect();
 $user = $database->table('users')->where('id',1)->get();
 ```
 
+More of it are covered in this wiki page.
+
 #### Table of Contents
 | No | Title                  |
 |----|------------------------|
-| 1  | [Configure the Database](#configure-the-database) <ul><li>[Use Core\Database](#)</li></ul>|
-| 2  | [Database Queries](#raw-queries) (select, insert, update, delete)       |
-| 3  | [Query Builder](#query-builder) |
-| 4  | [Selects](#selects) |
-| 5  | [Joins](#joins)         |
-| 6  | [Models](#models) (the ORM)                  |
+| 1  | [Configure the Database](#configure-the-database) |
+| 2  | [Database Queries](#raw-queries) (select, insert, update, delete)   <ul><li>[Use Core\Database](#use-coredatabase)</li><li>[Insert](#select)</li><li>[Insert](#insert)</li><li>[Update](#update)</li><li>[Delete](#delete)</li></ul>   |
+| 3  | [Query Builder](#query-builder) <ul><li>[Retrieving All Rows From a Table](#retrieving-all-rows-from-a-table)</li><li>[Retrieving a Single Row / Column From a Table](#retrieving-a-single-row--column-from-a-table)</li><li>[Performing Multiple Where Clauses](#performing-multiple-where-clauses)</li><li>[Aggregates](#aggregates)</li></ul>|
+| 4  | [Selects](#selects) <ul><li>[Specifying A Select Clause](#specifying-a-select-clause)</li><li>[Select Distinct](#select-distinct)</li></ul>|
+| 5  | [Joins](#joins) <ul><li>[Inner Joins](#inner-joins)</li><li>[Left Joins](#left-joins)</li></ul>        |
+| 6  | [Models](#models) (the ORM) <ul><li>[Defining a Model](#defining-a-model)</li>[Table Names](#table-names)<li><li>[Primary Keys](#primary-keys)</li><li>[Performing Basic Update and Insert Query](#performing-basic-update-and-insert-query)</li><li>[One-to-One Relationship](#one-to-one-relationship)</li><li>[One-to-Many Relationship](#one-to-many-relationship)</li><li>[Many-to-Many Relationship](#many-to-many-relationship)</li></ul>                 |
 
 Since we use Laravel's database manager, you can [head to this page](https://laravel.com/docs/5.2/database) to read their documentations as well.
 
@@ -64,6 +70,8 @@ Make sure that on the very beginning of the file, you ```use``` the ```Core\Data
 use Core\Database;
 ```
 
+[(back to top)](#table-of-contents)
+
 #### Select
 Running a ```select``` statement (returns rows from the select statement):
 ```php
@@ -77,6 +85,8 @@ or with named bindings:
 $result = Database::select('SELECT * from users where id = :id', ['id' => 1]);
 // array of rows
 ```
+
+[(back to top)](#table-of-contents)
 
 #### Insert
 Running an ```insert``` statement (returns number of rows inserted):
@@ -93,6 +103,8 @@ $inserted = Database::insert('insert into users (id, username) values (?, ?)', [
 // return 1
 ```
 
+[(back to top)](#table-of-contents)
+
 #### Update 
 Running an ```update``` statement (returns number of rows affected):
 
@@ -107,6 +119,8 @@ or with named bindings:
 $updated = Database::update('update users set votes = :votes where username = :username', ['votes' => 200, 'username' => 'John']);
 // return 1
 ```
+
+[(back to top)](#table-of-contents)
 
 #### Delete 
 Running a ```delete``` statement (returns number of rows affected):
@@ -137,6 +151,8 @@ Make sure that on the very beginning of the file, you ```use``` the ```Core\Data
 use Core\Database;
 ```
 
+[(back to top)](#table-of-contents)
+
 #### Retrieving All Rows From a Table
 Like raw queries, the ```get``` method returns an array of results where each result is an instance of the object. You may access each column's value by accessing the column as a ```property``` of the object:
 ```php
@@ -148,6 +164,8 @@ foreach($users as $user){
 }
 ```
 
+[(back to top)](#table-of-contents)
+
 #### Retrieving a Single Row / Column From a Table
 ```php
 $users = Database::table('shops');
@@ -157,12 +175,16 @@ $shop = $users->where('location' => 'Kuala Lumpur, Malaysia')->first();
 echo $shop->name;
 ```
 
+[(back to top)](#table-of-contents)
+
 #### Performing Multiple Where Clauses
 You can perform a chain of where Clauses together like this:
 ```php
 $users = Database::table('users')->where('username', 'John')->get();
 $shops = Database::table('users')->where('enabled',true)->where('votes', '>', '100')->get();
 ```
+
+[(back to top)](#table-of-contents)
 
 #### Aggregates
 The query builder also provides a variety of aggregate methods, such as count, max, min, avg, and sum. You may call any of these methods after constructing your query:
@@ -222,6 +244,8 @@ $users = Database::table('users')
                  ->get();
 ```
 
+[(back to top)](#table-of-contents)
+
 #### Left Joins
 You can also use Left Join instead of the Inner Join, by using the ```leftJoin``` method.
 
@@ -267,6 +291,8 @@ echo $posts->title;
 
 You can also perform various queries same like raw queries and query builder above.
 
+[(back to top)](#table-of-contents)
+
 #### Table Names
 
 You may not want to map the ```Post``` model with the ```posts``` table in the database. So you can also tell Eloquent the exact table name:
@@ -288,6 +314,8 @@ class Post extends Eloquent
 }
 ```
 
+[(back to top)](#table-of-contents)
+
 #### Primary Keys
 Eloquent will also assume that each table has a primary key column named ```id```. You may define a ```$primaryKey``` property to override this convention.
 
@@ -307,6 +335,8 @@ class Post extends Eloquent
    protected $primary_keys = 'post_id';
 }
 ```
+
+[(back to top)](#table-of-contents)
 
 #### Performing Basic Update and Insert Query
 To insert a record to the database:
@@ -334,6 +364,8 @@ To delete a record:
 ```php
 $posts = Model\Post::where('id',2)->delete();
 ```
+
+[(back to top)](#table-of-contents)
 
 #### One-to-One Relationship
 A one-to-one relationship is a very basic relation. For example, a ```User``` model might be associated with one ```Phone```. To define this relationship, we place a ```phone``` method on the ```User``` model. The ```phone``` method should return the results of the ```hasOne``` method on the base Eloquent model class:
@@ -366,6 +398,8 @@ Eloquent assumes the foreign key of the relationship based on the model name. In
 ```php
 return $this->hasOne('Model\Phone', 'foreign_key');
 ```
+
+[(back to top)](#table-of-contents)
 
 #### One-to-Many Relationship
 A "one-to-many" relationship is used to define relationships where a single model owns any amount of other models. For example, a blog post may have an infinite number of comments. Like all other Eloquent relationships, one-to-many relationships are defined by placing a function on your Eloquent model:
@@ -406,6 +440,8 @@ return $this->hasMany('Model\Comment', 'foreign_key');
 
 return $this->hasMany('Model\Comment', 'foreign_key', 'local_key');
 ```
+
+[(back to top)](#table-of-contents)
 
 #### Many-to-Many Relationships
 
