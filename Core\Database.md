@@ -21,7 +21,7 @@ More of it are covered in this wiki page.
 | 3  | [Query Builder](#query-builder) <ul><li>[Retrieving All Rows From a Table](#retrieving-all-rows-from-a-table)</li><li>[Retrieving a Single Row / Column From a Table](#retrieving-a-single-row--column-from-a-table)</li><li>[Performing Multiple Where Clauses](#performing-multiple-where-clauses)</li><li>[Aggregates](#aggregates)</li></ul>|
 | 4  | [Selects](#selects) <ul><li>[Specifying A Select Clause](#specifying-a-select-clause)</li><li>[Select Distinct](#select-distinct)</li></ul>|
 | 5  | [Joins](#joins) <ul><li>[Inner Joins](#inner-joins)</li><li>[Left Joins](#left-joins)</li></ul>        |
-| 6  | [Models](#models) (the ORM) <ul><li>[Defining a Model](#defining-a-model)</li>[Table Names](#table-names)<li><li>[Primary Keys](#primary-keys)</li><li>[Performing Basic Update and Insert Query](#performing-basic-update-and-insert-query)</li><li>[One-to-One Relationship](#one-to-one-relationship)</li><li>[One-to-Many Relationship](#one-to-many-relationship)</li><li>[Many-to-Many Relationship](#many-to-many-relationship)</li></ul>                 |
+| 6  | [Models](#models) (the ORM) <ul><li>[Defining a Model](#defining-a-model)</li><li>[Table Names](#table-names)<li>[Primary Keys](#primary-keys)</li><li>[Performing Basic Update and Insert Query](#performing-basic-update-and-insert-query)</li><li>[One-to-One Relationship](#one-to-one-relationship)</li><li>[One-to-Many Relationship](#one-to-many-relationship)</li><li>[Many-to-Many Relationship](#many-to-many-relationship)</li></ul>                 |
 
 Since we use Laravel's database manager, you can [head to this page](https://laravel.com/docs/5.2/database) to read their documentations as well.
 
