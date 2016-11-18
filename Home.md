@@ -2,6 +2,21 @@
 
 This is a work in progress
 
+Release Plan
+----
+
+This project aimed for the release of version 1.0.0, which includes:
+* Flexibility in developing apps
+* Ability to expand the project
+* Following all the standards of PSR (1,2,3,4,6)
+* Wider documentations (including step-by-step videos)
+* Website revamp
+* Downloadable resources, plugins, a ready made CMS etc
+* Example of applications in HR, Accounting, Stock Management, BOM (Cost management), Blogging Websites, and Generic CRUD systems
+* Code cleaning
+
+Updates will be announced on the [projects page](https://github.com/damnstupidsimple/framework/projects).
+
 API Documentation
 ----
 Table of contents
