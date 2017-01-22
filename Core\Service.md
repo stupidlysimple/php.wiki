@@ -71,7 +71,7 @@ Services that are written can be accessed anywhere in the View files like this:
 $service->test->hello();
 ```
 or
-```php
+```html
 <html>
 <body>
      <p>2+1 is = <?= $service->test->calculate(2,'+',1); // outputs 3 ?></p>
