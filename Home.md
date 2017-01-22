@@ -23,7 +23,7 @@ Table of contents
 
 | No | Class         | Contents |
 |----|---------------|----------|
-| 1  | Core\Router   | <ul><li>[Basic Routing](https://github.com/damnstupidsimple/framework/wiki/Core%5CRouter)</li><li>[Routing Parameters](https://github.com/damnstupidsimple/framework/wiki/Core%5CRouter#routing-parameters)</li><li>[Route Controllers](https://github.com/damnstupidsimple/framework/wiki/Core%5CRouter#route-controller)</li></ul> |
+| 1  | Core\Router   | <ul><li>[Basic Routing](https://github.com/damnstupidsimple/framework/wiki/Core%5CRouter)</li><li>[Routing Parameters](https://github.com/damnstupidsimple/framework/wiki/Core%5CRouter#routing-parameters)</li><li>[Route Controllers](https://github.com/damnstupidsimple/framework/wiki/Core%5CRouter#route-controller)</li><li>[Route Groups](https://github.com/damnstupidsimple/framework/wiki/Core%5CRouter#route-groups)</li></ul> |
 | 2  | Core\Viewer   | <ul><li>[Viewer](https://github.com/damnstupidsimple/framework/wiki/Core%5CViewer)</li></ul>         |
 | 3  | Core\App      | <ul><li>[Linking a variable / object to the App Container](https://github.com/damnstupidsimple/framework/wiki/Core%5CApp)</li></ul>         |
 | 4  | Core\Sharer   | <ul><li>[The Sharer](https://github.com/damnstupidsimple/framework/wiki/Core%5CSharer)</li><li>[Sharing and getting variables](https://github.com/damnstupidsimple/framework/wiki/Core%5CSharer#sharing-and-getting-variables)</li></ul>         |
