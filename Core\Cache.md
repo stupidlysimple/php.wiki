@@ -8,7 +8,7 @@ phpFastCache dropped the database load to almost nothing, yielding faster page l
 #### How to Use the CacheManager
 Say that you have a set of products queried from the database, you can cache them like this:
 ```php
-$products = ['name'=>'first', 'name'=>'second'];
+$products = Model\Product::all();
 $app->cachemanager->set('products', $products,600));  // 0 = never expired;
 ```
 
