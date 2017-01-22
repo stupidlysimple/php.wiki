@@ -1,4 +1,4 @@
-In the MVC framework, the **Service** layer acts as the most sophisticated way to "use" methods or applications. The Service layer will act as a bridge of the final interface/layer like the View or APIs you are writing with any other complex methods like performing database queries, etc.
+In the MVC framework, the **Service** layer acts as the most sophisticated way to "use" methods or applications. The Service layer will act as a bridge of the final interface/layer like the View or APIs you are writing with any other complex methods like performing database queries (Model), or performing updates to the database (Controller) etc.
 
 If you are writing your own applications, you can make use of the Service layer.
 
