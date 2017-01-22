@@ -66,3 +66,25 @@ Or pass the parameter to the controller:
 ```php
 Router::get('demo/(:any)', 'myclass::mymethod');
 ```
+
+## Route Groups
+Route groups are defined in the configuration file /config/routes.php:
+```php
+return 
+[
+    'path' => DSS_PATH . 'routes' . '/',
+    'routes' => 
+    [
+        'web',
+        'api',
+        'auth',
+        'hello'
+    ]
+];
+```
+
+And is stored in the directory /routes
+* web.php
+* api.php
+* auth.php
+* hello.php
