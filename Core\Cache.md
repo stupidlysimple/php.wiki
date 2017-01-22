@@ -5,6 +5,26 @@ phpFastCache is a high-performance, distributed object caching system, generic i
 
 phpFastCache dropped the database load to almost nothing, yielding faster page load times for users, better resource utilization. It is simple yet powerful.
 
+#### How to Use the CacheManager
+Say that you have a set of products queried from the database, you can cache them like this:
+```php
+$products = ['name'=>'first', 'name'=>'second'];
+$app->cachemanager->set('products', $products,600));  // 0 = never expired;
+```
+
+The first argument to the ```set``` method is the array 'key', while the second one is the array, and the third one is the time to cache (in seconds).
+
+To read the cache, you can do this:
+```php
+$products = $app->cachemanager->get('products');
+
+//if $products not found in the cache or cache miss
+if(is_null($products)) {
+    $products = Model\Product::all();
+    $app->cachemanager->set('products', $products,600));  // 0 = never expired;
+}
+```
+
 #### Configure the Cache Manager
 The config\cache.php contains all the configuration need to connect to the caching server.
 
@@ -75,23 +95,3 @@ return
 ```
 
 Work in progress. This section will be expanded from time to time.
-
-#### How to Use the CacheManager
-Say that you have a set of products queried from the database, you can cache them like this:
-```php
-$products = ['name'=>'first', 'name'=>'second'];
-$app->cachemanager->set('products', $products,600));  // 0 = never expired;
-```
-
-The first argument to the ```set``` method is the array 'key', while the second one is the array, and the third one is the time to cache (in seconds).
-
-To read the cache, you can do this:
-```php
-$products = $app->cachemanager->get('products');
-
-//if $products not found in the cache
-if(is_null($products)) {
-    $products = ['name'=>'first', 'name'=>'second'];
-    $app->cachemanager->set('products', $products,600));  // 0 = never expired;
-}
-```
