@@ -27,6 +27,16 @@ Router::delete('', function() {
 });
 ```
 
+HTTP methods supported at the moment is:
+* GET
+* POST
+* PUT
+* DELETE
+
+They will be added from time to time.
+
+> Note: There are no need to put the root slash (/) or the beginning / because it can cause trouble in mostly Linux webservers.
+
 ## Routing Parameters
 You can also tell the router to accept parameters. This is also used for lazy routing.
 ```php
@@ -56,5 +66,3 @@ Or pass the parameter to the controller:
 ```php
 Router::get('demo/(:any)', 'myclass::mymethod');
 ```
-
-> Note: There are no need to put the root slash (/) or the beginning / because it can cause trouble in mostly Linux webservers.
