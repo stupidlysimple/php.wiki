@@ -25,7 +25,7 @@ return [
 ];
 ```
 
-## Storing Services
+## Writing Services / Applications
 All services will be in the directory /app/Service. An example of service:
 
 ```php
