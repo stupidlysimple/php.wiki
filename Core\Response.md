@@ -6,15 +6,15 @@ Use the method `Response::get('variable_name');` to get GET and POST data.
 
 Say that you have the form below:
 
-<pre>
-&lt;form method="POST" action="myform">
-   &lt;label>My Name Is:&lt;/label>
-   &lt;input type="textbox" name="myname">&lt;br>
-   &lt;label>My Age Is:</label>
-   &lt;input type="textbox" name="myage">
-   &lt;input type="submit" value="Submit">
-&lt;/form>
-</pre>
+```html
+<form method="POST" action="myform">
+   <label>My Name Is:</label>
+   <input type="textbox" name="myname"><br>
+   <label>My Age Is:</label>
+   <input type="textbox" name="myage">
+   <input type="submit" value="Submit">
+</form>
+```
 
 And say you have your route (in routes/web.php) set to this:
 
@@ -22,17 +22,19 @@ And say you have your route (in routes/web.php) set to this:
 
 On your controller, you can do this:
 
-<pre>
+```php
 namespace Controller;
+
 use Core\Response;
+
 class Form {
   public function getDetails()
-   {
-       <b>echo Response::get('myname');
-       echo Response::get('myage');</b>
-   }
+  {
+       echo Response::get('myname');
+       echo Response::get('myage');
+  }
 }
-</pre>
+```
 
 ## Redirecting to a page
 
