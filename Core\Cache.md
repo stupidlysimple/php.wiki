@@ -1,11 +1,10 @@
-## Caching
 The Core\Cache is a caching server connector and a facade for ```phpFastCache\CacheManager```.
 
 phpFastCache is a high-performance, distributed object caching system, generic in nature, but intended for use in speeding up dynamic web applications by alleviating database load.
 
 phpFastCache dropped the database load to almost nothing, yielding faster page load times for users, better resource utilization. It is simple yet powerful.
 
-#### How to Use the CacheManager
+## How to Use the CacheManager
 Say that you have a set of products queried from the database, you can cache them like this:
 ```php
 $products = Model\Product::all();
@@ -25,7 +24,7 @@ if(is_null($products)) {
 }
 ```
 
-#### Configure the Cache Manager
+## Configure the Cache Manager
 The config\cache.php contains all the configuration need to connect to the caching server.
 
 ```php
