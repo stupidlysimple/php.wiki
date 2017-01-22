@@ -4,25 +4,25 @@ Routes are defined in ```app/routes.php```, which is then included and dispatche
 The basic router accepts ```uri``` and a ```closure```:
 
 ```php
-Router::get('/', function() {
+Router::get('', function() {
 	Viewer::file('home.php');
 });
 ```
 
 ```php
-Router::post('/forms/signup', function() {
+Router::post('forms/signup', function() {
 	//
 });
 ```
 
 ```php
-Router::put('/', function() {
+Router::put('', function() {
 	//
 });
 ```
 
 ```php
-Router::delete('/', function() {
+Router::delete('', function() {
 	//
 });
 ```
@@ -30,7 +30,7 @@ Router::delete('/', function() {
 ## Routing Parameters
 You can also tell the router to accept parameters. This is also used for lazy routing.
 ```php
-Router::get('/(:any)', function($match) {
+Router::get('(:any)', function($match) {
 	Viewer::file($match);
 });
 ```
@@ -38,7 +38,7 @@ Router::get('/(:any)', function($match) {
 The above code will route the uri /home to the file /home.php, while
 
 ```php
-Router::get('/about/(:any)', function($match) {
+Router::get('about/(:any)', function($match) {
 	Viewer::file('/anywhere/'.$match);
 });
 ```
@@ -49,10 +49,12 @@ This will route /about/anything to the file /anywhere/anything.php
 The router can also accept controllers, besides closure. 
 
 ```php
-Router::get('/demo', 'myclass::mymethod');
+Router::get('demo', 'myclass::mymethod');
 ```
 
 Or pass the parameter to the controller:
 ```php
-Router::get('/demo/(:any)', 'myclass::mymethod');
+Router::get('demo/(:any)', 'myclass::mymethod');
 ```
+
+> Note: There are no need to put the root slash (/) or the beginning / because it can cause trouble in mostly Linux webservers.
