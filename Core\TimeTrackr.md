@@ -1,0 +1,1 @@
+A DateTime extension for Damn Stupid Simple (DSS) framework.
