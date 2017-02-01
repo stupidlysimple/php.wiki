@@ -5,6 +5,5 @@ As of version 0.3.2, Running Damn Stupid Simple (DSS) framework with the PHP bui
 
 ## Running PHP internal web server
 ```bash
-cd /framework
 PHP -S localhost:8080
 ```
