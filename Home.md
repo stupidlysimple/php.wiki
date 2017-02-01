@@ -24,6 +24,7 @@ Table of contents
 | 1  | Apache  | <ul><li>[Apache Support](https://github.com/damnstupidsimple/framework/wiki/Apache-Support)</li><li>[URL Rewrite](https://github.com/damnstupidsimple/framework/wiki/Apache-Support#url-rewrite)</li></ul> |
 | 2  | Nginx  | <ul><li>[Nginx Support](https://github.com/damnstupidsimple/framework/wiki/Nginx-Support)</li><li>[Example nginx.conf](https://github.com/damnstupidsimple/framework/wiki/Nginx-Support#example-nginxconf)</li></ul>         |
 | 3  | HHVM      | <ul><li>[HHVM Support](https://github.com/damnstupidsimple/framework/wiki/HHVM-Support)</li></ul>         |
+| 3  | PHP Built-In Web Server      | <ul><li>[PHP Built-In Web Server Support](https://github.com/damnstupidsimple/framework/wiki/PHP-Built-in-Web-Server)</li></ul>         |
 
 API Documentation
 ----
