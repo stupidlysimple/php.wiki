@@ -4,6 +4,7 @@
 As of version 0.3.2, Running Damn Stupid Simple (DSS) framework with the PHP built-in web server is **supported**.
 
 ## Running PHP internal web server
+Navigate to the root of the framework and run:
 ```bash
 PHP -S localhost:8080
 ```
