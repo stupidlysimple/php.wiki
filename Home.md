@@ -32,3 +32,11 @@ Table of contents
 | 7  | Core\Debugger | <ul><li>[Error handling](https://github.com/damnstupidsimple/framework/wiki/Core%5CDebugger)</li></ul>         |
 | 8  | Core\Response | <ul><li>[Getting user input (GET/POST)](https://github.com/damnstupidsimple/framework/wiki/Core%5CResponse)</li><li>[Redirecting to any location](https://github.com/damnstupidsimple/framework/wiki/Core%5CResponse#redirecting-to-a-page)</li></ul>         |
 | 9  | Core\Service | <ul><li>[The Service Layer in MVC](https://github.com/damnstupidsimple/framework/wiki/Core%5CService)</li><li>[Configuring Services](https://github.com/damnstupidsimple/framework/wiki/Core%5CService#configuring-services)</li><li>[Writing Services / Applications](https://github.com/damnstupidsimple/framework/wiki/Core%5CService#writing-services--applications)</li><li>[Accessing Services](https://github.com/damnstupidsimple/framework/wiki/Core%5CService#accessing-services)</li></ul>         |
+
+Support
+----
+| No | Class         | Contents |
+|----|---------------|----------|
+| 1  | Apache  | <ul><li>[Apache Support](https://github.com/damnstupidsimple/framework/wiki/Apache-Support)</li><li>[URL Rewrite](https://github.com/damnstupidsimple/framework/wiki/Apache-Support#url-rewrite)</li></ul> |
+| 2  | Nginx  | <ul><li>[Nginx Support](https://github.com/damnstupidsimple/framework/wiki/Nginx-Support)</li><li>[Example nginx.conf](https://github.com/damnstupidsimple/framework/wiki/Nginx-Support#example-nginxconf)</li></ul>         |
+| 3  | HHVM      | <ul><li>[HHVM Support](https://github.com/damnstupidsimple/framework/wiki/HHVM-Support)</li></ul>         |
