@@ -68,4 +68,10 @@ http {
 }
 ```
 
+## PHP
+Damn Stupid Simple (DSS) requires at least PHP 5.6
+
+## HHVM
+see [HHVM support](https://github.com/damnstupidsimple/framework/wiki/HHVM-Support)
+
 Please report for any bug here https://github.com/damnstupidsimple/framework/issues
