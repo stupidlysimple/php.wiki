@@ -8,7 +8,7 @@ hhvm.server.fix_path_info = true
 ## Apache + HHVM (as FastCGI)
 Supported
 
-## Nginx + Nginx (as FastCGI)
+## Nginx + HHVM (as FastCGI)
 Supported
 
 Please report for any bug here https://github.com/damnstupidsimple/framework/issues
