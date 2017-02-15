@@ -2,6 +2,6 @@ Nightly builds (dev-nightly) are development builds that includes the latest fea
 
 # Getting Nightly Builds
 Use composer to create a project directly on the dev-nightly branch.
-```php
+```bash
 composer create-project stupidlysimple/php:dev-nightly php-nightly
 ```
