@@ -1,2 +1,2 @@
 Visit our website for tutorials:
-[damnstupidsimple.github.io](https://damnstupidsimple.github.io)
+[stupidlysimple.github.io](https://stupidlysimple.github.io)
