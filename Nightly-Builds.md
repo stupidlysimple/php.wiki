@@ -1,6 +1,7 @@
-Nightly builds are released more often than the stable build. Eventually a nightly build will be converted to stable.
-
-Developers are very recommended to create pull request under the nightly branch.
+Nightly builds (dev-nightly) are development builds that includes the latest feature of the framework that are solely for testing purposes only. Nightly builds are almost unstable for production uses. 
 
 # Getting Nightly Builds
+Use composer to create a project directly on the dev-nightly branch.
+```php
 composer create-project stupidlysimple/php:dev-nightly php-nightly
+```
