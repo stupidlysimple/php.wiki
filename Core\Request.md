@@ -2,7 +2,7 @@ Responsible for getting user's Input to the server
 
 ## Getting user input
 
-Use the method `Response::get('variable_name');` to get GET and POST data.
+Use the method `Request::get('variable_name');` to get GET and POST data.
 
 Say that you have the form below:
 
