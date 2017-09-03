@@ -1,6 +1,6 @@
-# Damn Stupid Simple wiki
+# StupidlySimple PHP wiki
 
-This is a work in progress
+This is a work in progress. You may see "Damn Stupid Simple" anywhere in the wiki, referring to the old name for the StupidlySimple PHP framework.
 
 Release Plan
 ----
