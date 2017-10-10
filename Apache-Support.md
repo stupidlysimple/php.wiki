@@ -25,7 +25,7 @@ RewriteRule ^ index.php [L]
 ```
 
 ## PHP
-Damn Stupid Simple (DSS) requires at least PHP 5.6
+StupidlySimple Framework requires at least PHP 5.6
 
 ## HHVM
-see [HHVM support](https://github.com/damnstupidsimple/framework/wiki/HHVM-Support)
+see [HHVM support](https://github.com/stupidlysimple/php/wiki/HHVM-Support)
