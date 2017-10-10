@@ -1,4 +1,4 @@
-> This wiki is outdated since version 0.5. Rest assured, we will gradually update the wiki page 
+> This wiki is outdated since version 0.5. Rest assured, we will gradually update the wiki page. Core packages are now independent packages in the [Simplyfier](https://github.com/simplyfier/) repository
 
 # StupidlySimple PHP wiki
 
