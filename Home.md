@@ -1,3 +1,5 @@
+> This wiki is outdated since version 0.5. Rest assured, we will gradually update the wiki page 
+
 # StupidlySimple PHP wiki
 
 This is a work in progress. You may see "Damn Stupid Simple" anywhere in the wiki, referring to the old name for the StupidlySimple PHP framework.
